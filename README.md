@@ -94,4 +94,3 @@ Dependencies: `qt6-base`, `cmake`, `g++` (C++17).
 - Catalog, block read/write, AMSDOS headers (including non-standard ones)
 - Add / export / rename / delete / save / re-read (round trip)
 - BASIC decoding and Z80 disassembly verified on the Commando DSK (Elite Systems)
-- Control screenshots: `/root/managedsk_qt_*.png`
