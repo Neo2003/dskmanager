@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>780</width>
+    <height>560</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>ManageDsk Qt v0.20</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="mainLayout">
+    <property name="spacing">
+     <number>6</number>
+    </property>
+    <property name="leftMargin">
+     <number>8</number>
+    </property>
+    <property name="topMargin">
+     <number>8</number>
+    </property>
+    <property name="rightMargin">
+     <number>8</number>
+    </property>
+    <property name="bottomMargin">
+     <number>8</number>
+    </property>
+    <item>
+     <layout class="QHBoxLayout" name="panesLayout">
+      <property name="spacing">
+       <number>8</number>
+      </property>
+      <item>
+       <widget class="DskPanel" name="leftPanel"/>
+      </item>
+      <item>
+       <widget class="DskPanel" name="rightPanel">
+        <property name="visible">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="bottomRow">
+      <item>
+       <widget class="QToolButton" name="flagFr">
+        <property name="text">
+         <string>FR</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QToolButton" name="flagEn">
+        <property name="text">
+         <string>EN</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QToolButton" name="flagEs">
+        <property name="text">
+         <string>ES</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QVBoxLayout" name="optionsLayout">
+        <item>
+         <layout class="QHBoxLayout" name="optRow1">
+          <item>
+           <widget class="QCheckBox" name="moreThan42">
+            <property name="text">
+             <string>Permettre plus de 42 pistes</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="optSpacer">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeType">
+             <enum>QSizePolicy::Fixed</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>30</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QCheckBox" name="twoWindows">
+            <property name="text">
+             <string>Utiliser deux fenêtres</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="optRow1Spacer">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="optRow2">
+          <item>
+           <widget class="QCheckBox" name="cleanHeaders">
+            <property name="text">
+             <string>Nettoyage automatique des en-têtes au format AMSDOS</string>
+            </property>
+            <property name="checked">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="optRow2Spacer">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>DskPanel</class>
+   <extends>QWidget</extends>
+   <header location="local">dskpanel.h</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>
