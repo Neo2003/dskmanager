@@ -45,7 +45,7 @@ PaletteDialog::PaletteDialog(const PenColour &initial, QWidget *parent)
     }
 
     buildCpcGrid();
-    ui->mainLayout->setStretch(3, 1); // la ligne du picker prend la place verticale restante
+    ui->mainLayout->setStretch(3, 1); // the picker row takes the remaining vertical space
     ui->pickerRow->setStretch(0, 1);
     ui->pickerRow->setStretch(1, 0);
     ui->pickerRow->setStretch(2, 1);
@@ -135,12 +135,12 @@ void PaletteDialog::updateCpcButtonsSize()
     if (!m_flow || m_cpcButtons.isEmpty() || !ui) return;
     const QMargins m = ui->mainLayout->contentsMargins();
     const int availW = qMax(80, width() - m.left() - m.right() - 2);
-    const int budget = qBound(34, int(height() * 0.24), 150); // hauteur max reservee aux 27 couleurs
+    const int budget = qBound(34, int(height() * 0.24), 150); // max height reserved for the 27 colours
     const int sp = 6;
     int bestS = 14;
     int chosenS = 0;
-    // Prefere le moins de lignes possible avec des carres confortables (>= 30 px),
-    // sinon prend la plus grande taille qui tient dans la largeur et le budget vertical.
+    // Prefer the fewest rows possible with comfortable squares (>= 30 px),
+    // otherwise take the largest size that fits in the width and the vertical budget.
     for (int rows = 1; rows <= 27; rows++) {
         const int cols = (27 + rows - 1) / rows;
         const int maxByW = (availW - (cols - 1) * sp) / cols;
@@ -234,8 +234,8 @@ void PaletteDialog::applyPlusCode(int code, QLineEdit *skipEdit)
     m_plusCode = code;
     m_selectedCpc = -1;
     updateInputsFromCode(code, skipEdit);
-    // Ne pas réinjecter la couleur dans le picker s'il vient de l'émettre :
-    // cela réinitialiserait sa teinte interne (perdue pour les gris/noirs).
+    // Do not feed the colour back into the picker if it just emitted it:
+    // that would reset its internal hue (lost for greys/blacks).
     if (ui->colorPicker->selectedCode() != code)
         ui->colorPicker->setSelectedCode(code);
     updateCpcHighlight();

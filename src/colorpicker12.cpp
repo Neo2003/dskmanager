@@ -33,7 +33,7 @@ ColorPicker12::ColorPicker12(QWidget *parent) : QWidget(parent)
 
 void ColorPicker12::updateMetrics()
 {
-    // Zone 2D toujours carrée, centrée dans le widget avec le slider de teinte à droite.
+    // The 2D area is always square, centred in the widget with the hue slider on the right.
     m_gap = 10;
     m_sliderW = 38;
     const int availW = qMax(40, width() - m_sliderW - m_gap);
@@ -122,9 +122,9 @@ void ColorPicker12::setSelectedCode(int code)
 
 void ColorPicker12::rebuildArea()
 {
-    // Zone 2D pour la teinte courante :
-    //   X (gauche -> droite) : clarté (1 -> 0), donc saturation (0 -> 1)
-    //   Y (haut -> bas)      : luminosité (1 -> 0, noir en bas)
+    // 2D area for the current hue:
+    //   X (left -> right): clarity (1 -> 0), hence saturation (0 -> 1)
+    //   Y (top -> bottom): brightness (1 -> 0, black at the bottom)
     m_areaCache = QImage(m_areaW, m_areaH, QImage::Format_RGB32);
     for (int y = 0; y < m_areaH; y++) {
         const double v = 1.0 - double(y) / double(m_areaH - 1);
@@ -142,7 +142,7 @@ void ColorPicker12::rebuildArea()
 
 void ColorPicker12::rebuildHueSlider()
 {
-    // Piste arc-en-ciel (teinte pure, quantifiée 12 bits) : haut = rouge (0°), bas = 360°.
+    // Rainbow track (pure hue, quantised to 12 bits): top = red (0°), bottom = 360°.
     m_sliderCache = QImage(m_sliderW, m_areaH, QImage::Format_RGB32);
     for (int y = 0; y < m_areaH; y++) {
         const double h = double(y) / double(m_areaH - 1);
@@ -157,11 +157,11 @@ void ColorPicker12::rebuildHueSlider()
 
 void ColorPicker12::pickArea(const QPointF &pos)
 {
-    // Pendant un glisser, x et y sont bornés à la zone : aucune influence sur la teinte.
+    // During a drag, x and y are clamped to the area: no influence on the hue.
     const double x = clamp01((pos.x() - m_offsetX) / double(m_areaW - 1));
     const double y = clamp01((pos.y() - m_offsetY) / double(m_areaH - 1));
-    m_c = 1.0 - x;  // gauche = clair, droite = vif
-    m_v = 1.0 - y;  // haut = clair, bas = noir
+    m_c = 1.0 - x;  // left = light, right = vivid
+    m_v = 1.0 - y;  // top = light, bottom = black
     const int code = currentCode();
     const bool changed = (code != m_code);
     m_code = code;
@@ -171,13 +171,13 @@ void ColorPicker12::pickArea(const QPointF &pos)
 
 void ColorPicker12::pickHueSlider(const QPointF &pos)
 {
-    // Seul Y compte (X est ignoré, même si la souris sort du slider).
+    // Only Y matters (X is ignored, even if the mouse leaves the slider).
     const double y = clamp01((pos.y() - m_offsetY) / double(m_areaH - 1));
     m_h = y;
     const int code = currentCode();
     const bool changed = (code != m_code);
     m_code = code;
-    rebuildArea(); // la zone 2D dépend de la teinte
+    rebuildArea(); // the 2D area depends on the hue
     update();
     if (changed) emit colourSelected(code);
 }
@@ -194,7 +194,7 @@ void ColorPicker12::paintEvent(QPaintEvent *event)
     p.drawRect(m_offsetX, m_offsetY, m_areaW - 1, m_areaH - 1);
     p.drawRect(m_sliderX, m_offsetY, m_sliderW - 1, m_areaH - 1);
 
-    // marqueur zone 2D (clarté x obscurité)
+    // 2D area marker (clarity x darkness)
     const QPointF mp(m_offsetX + (1.0 - m_c) * (m_areaW - 1),
                      m_offsetY + (1.0 - m_v) * (m_areaH - 1));
     p.setRenderHint(QPainter::Antialiasing, true);
@@ -207,7 +207,7 @@ void ColorPicker12::paintEvent(QPaintEvent *event)
     p.drawLine(QPointF(mp.x() - 9, mp.y()), QPointF(mp.x() + 9, mp.y()));
     p.drawLine(QPointF(mp.x(), mp.y() - 9), QPointF(mp.x(), mp.y() + 9));
 
-    // marqueur du slider de teinte
+    // hue slider marker
     const double sy = m_offsetY + m_h * (m_areaH - 1);
     p.setRenderHint(QPainter::Antialiasing, false);
     p.setPen(QPen(Qt::black, 5));
@@ -237,12 +237,12 @@ void ColorPicker12::mouseMoveEvent(QMouseEvent *event)
 {
     if (!(event->buttons() & Qt::LeftButton)) return;
     const QPointF pos = event->position();
-    // Le glisser continue même si la souris sort du contrôle : on borne
-    // uniquement la/les coordonnée(s) utile(s).
+    // The drag continues even if the mouse leaves the widget: only the
+    // useful coordinate(s) are clamped.
     if (m_drag == DragHue) {
-        pickHueSlider(pos); // seul Y compte, X ignoré
+        pickHueSlider(pos); // only Y matters, X ignored
     } else if (m_drag == DragArea) {
-        pickArea(pos);      // X et Y bornés à la zone 2D
+        pickArea(pos);      // X and Y clamped to the 2D area
     }
 }
 

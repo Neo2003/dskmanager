@@ -250,7 +250,7 @@ bool DskPanel::confirmDiscard()
     if (r == QMessageBox::Discard) return true;
     if (r == QMessageBox::Save) {
         onSaveDsk();
-        return !m_dirty; // annulé ou échec de sauvegarde -> ne pas fermer
+        return !m_dirty; // cancelled or save failed -> do not close
     }
     return false;
 }
@@ -517,5 +517,5 @@ void DskPanel::dropEvent(QDropEvent *event)
     QStringList files = dskUrlsFromMime(event->mimeData());
     if (files.isEmpty()) { event->ignore(); return; }
     event->acceptProposedAction();
-    loadDsk(files.first(), true); // demande confirmation si ce panneau a été modifié
+    loadDsk(files.first(), true); // ask for confirmation if this panel has unsaved changes
 }

@@ -1,97 +1,97 @@
-# ManageDsk Qt (portage Linux C++ / Qt6)
+# ManageDsk Qt (Linux port, C++ / Qt6)
 
-Réimplémentation libre de **ManageDsk v0.20** (gestionnaire de fichiers DSK Amstrad CPC)
-en C++17 / Qt6 pour Linux, fidèle à l'interface et aux fonctions des captures d'écran.
+Free reimplementation of **ManageDsk v0.20** (Amstrad CPC DSK file manager)
+in C++17 / Qt6 for Linux, faithful to the interface and features shown in the screenshots.
 
-## Fonctionnalités
+## Features
 
-- Interface française (FR / EN / ES) proche de l'original :
-  - Table du catalogue : Nom Fichier, User, Lecture seule, Caché, Type, Taille
-  - En-tête « Contenu du fichier DSK (Ko utilisés/libres : x/y) »
-  - Ajouter / Exporter / Renommer / Supprimer fichier(s)
-  - Import : Forcer BINAIRE / Forcer ASCII / Choix utilisateur
-  - Export : Avec en-tête / Sans en-tête
-  - Voir secteurs, Voir Directory, Voir fichier
-  - Créer DSK, Lire DSK, Sauver DSK, Sauver sous
-  - Permettre plus de 42 pistes, Utiliser deux fenêtres
-  - Nettoyage automatique des en-têtes AMSDOS
-- DSK standard et EXTENDED, simple/double face, jusqu'à 80 pistes (blocs 16 bits).
-- Glisser-déposer d'un fichier `.dsk` sur la fenêtre pour l'ouvrir ; en mode deux panneaux, le DSK est chargé dans le panneau où il est déposé.
-- Mode « Utiliser deux fenêtres » (comme l'original) : la fenêtre s'élargit et
-  affiche deux panneaux DSK côte à côte, avec `Copier =>`, `Copier <=`,
-  `Echanger` et `Comparer`.
-- **Voir fichier** :
-  - Mode hexadécimal
-  - Mode listing (décodeur Locomotive BASIC complet : tokens 0x80–0xFE,
-    fonctions 0xFF, variables, nombres, chaînes hex, flottants CPC, REM, etc.)
-  - Mode désassemblé Z80 (jeu complet, préfixes CB/ED/DD/FD, IX/IY)
-  - Mode Dams (annotation READ / WRITE / CALL / END)
-  - Mode mémoire vidéo fidèle à l'original : rendu 640×400, modes 0/1/2,
-    écran à plat, nombre de colonnes (1–128) et de lignes (1–200),
-    offset, sauvegarde PNG
-  - Sélecteur de couleur (16 stylos cliquables) sur une seule page :
-    - à gauche : les **27 couleurs CPC** (table RGB ASIC exacte mesurée PicoGX,
-      https://neo2003.github.io/PicoGX/ColorTable.html, avec n° BASIC, INKR,
-      hex canonique et RGB ASIC)
-    - à droite : **sélecteur 3D 12 bits CPC Plus** (HSV quantifié 4 bits/canal) :
-      zone 2D X = clarté (gauche clair → droite vif), Y = obscurité (haut clair
-      → bas noir) ; slider vertical à droite = teinte (piste arc-en-ciel réelle) ;
-      chaque axe est indépendant et le glisser continue hors du contrôle
-      (Y borné, X ignoré sur le slider de teinte) ; les 4096 combinaisons sont
-      atteignables ; disposition verticale compacte et redimensionnable :
-      carrés CPC 0–26 adaptatifs (FlowLayout + taille calculée pour tenir en
-      largeur/hauteur), picker Plus carré centré avec les champs texte juste
-      en dessous, aperçu étiré sur toute la largeur
-    - en dessous : champs texte 0-15 pour Rouge/Vert/Bleu, champ **RGB**
-      (3 hexa R,G,B) et champ **GRB** au format registre CPC Plus `0x0GRB`
-      (G bits 11-8, R bits 7-4, B bits 3-0 ; composante 4 bits × 17)
-      — sources : Arnold V Spec, Caprice32 asic.c, CPCWiki ASIC, Quasar/roudoudou
-  - Saut de lignes 80 colonnes, adresse de début modifiable, « Sauver sous »
-- **Informations sur un fichier** (double-clic ou clic droit) :
-  - Nom, User, Type (BASIC / BASIC protégé / BINAIRE)
-  - Lecture seule, Caché
-  - Adresse début, Longueur, Point d'entrée (hex + décimal synchronisés)
-  - Modification des attributs, du nom, du user et de l'en-tête AMSDOS
-- **Voir Directory** : entrées brutes (User, Nom, Page, Taille, Blocs), affichage hexadécimal.
-- **Voir secteurs** : liste des secteurs + dump hexadécimal.
-- Mode ligne de commande compatible :
-  - `-L<dsk>` lire, `-C` créer, `-A<fichier|motif>` ajouter, `-S<dsk>` sauver
-  - `-I<chemin>/<NOM>/<TYPE>/<LOAD>/<ENTRY>` ajouter avec en-tête AMSDOS
+- French interface (FR / EN / ES) close to the original:
+  - Catalog table: File name, User, Read-only, Hidden, Type, Size
+  - Header « DSK file content (KB used/free: x/y) »
+  - Add / Export / Rename / Delete file(s)
+  - Import: Force BINARY / Force ASCII / User choice
+  - Export: With header / Without header
+  - View sectors, View Directory, View file
+  - Create DSK, Read DSK, Save DSK, Save as
+  - Allow more than 42 tracks, Use two windows
+  - Automatic cleaning of AMSDOS headers
+- Standard and EXTENDED DSK, single/double sided, up to 80 tracks (16-bit blocks).
+- Drag & drop a `.dsk` file onto the window to open it; in two-panel mode, the DSK is loaded into the panel where it is dropped.
+- "Use two windows" mode (like the original): the window widens and
+  displays two DSK panels side by side, with `Copy =>`, `Copy <=`,
+  `Swap` and `Compare`.
+- **View file**:
+  - Hexadecimal mode
+  - Listing mode (full Locomotive BASIC decoder: tokens 0x80–0xFE,
+    functions 0xFF, variables, numbers, hex strings, CPC floats, REM, etc.)
+  - Z80 disassembly mode (full instruction set, CB/ED/DD/FD prefixes, IX/IY)
+  - Dams mode (READ / WRITE / CALL / END annotation)
+  - Video memory mode faithful to the original: 640×400 rendering, modes 0/1/2,
+    flat screen, number of columns (1–128) and lines (1–200),
+    offset, PNG save
+  - Colour picker (16 clickable pens) on a single page:
+    - left: the **27 CPC colours** (exact ASIC RGB table measured by PicoGX,
+      https://neo2003.github.io/PicoGX/ColorTable.html, with BASIC number, INKR,
+      canonical hex and ASIC RGB)
+    - right: **12-bit CPC Plus 3D picker** (HSV quantised to 4 bits/channel):
+      2D area X = clarity (left light → right vivid), Y = darkness (top light
+      → bottom black); vertical slider on the right = hue (real rainbow track);
+      each axis is independent and dragging continues outside the control
+      (Y clamped, X ignored on the hue slider); all 4096 combinations are
+      reachable; compact vertical, resizable layout:
+      adaptive CPC squares 0–26 (FlowLayout + size computed to fit in
+      width/height), centred square Plus picker with text fields just
+      below it, preview stretched across the full width
+    - below: 0-15 text fields for Red/Green/Blue, **RGB** field
+      (3 hex digits R,G,B) and **GRB** field in CPC Plus register format `0x0GRB`
+      (G bits 11-8, R bits 7-4, B bits 3-0; 4-bit component × 17)
+      — sources: Arnold V Spec, Caprice32 asic.c, CPCWiki ASIC, Quasar/roudoudou
+  - 80-column line skip, editable start address, "Save as"
+- **File information** (double-click or right-click):
+  - Name, User, Type (BASIC / protected BASIC / BINARY)
+  - Read-only, Hidden
+  - Start address, Length, Entry point (hex + decimal kept in sync)
+  - Editing of attributes, name, user and AMSDOS header
+- **View Directory**: raw entries (User, Name, Page, Size, Blocks), hexadecimal display.
+- **View sectors**: sector list + hexadecimal dump.
+- Compatible command-line mode:
+  - `-L<dsk>` read, `-C` create, `-A<file|pattern>` add, `-S<dsk>` save
+  - `-I<path>/<NAME>/<TYPE>/<LOAD>/<ENTRY>` add with AMSDOS header
 
-## Interface Qt Designer (.ui)
+## Qt Designer interface (.ui)
 
-L'interface complète est décrite dans des fichiers `.ui` éditables avec Qt Designer :
-- `src/mainwindow.ui` — fenêtre principale (panneaux gauche/droite promus `DskPanel`, options globales)
-- `src/dskpanel.ui` — panneau DSK (catalogue, boutons, import/export, chemin)
-- `src/fileinfodialog.ui` — « Informations sur un fichier »
-- `src/fileviewerdialog.ui` — « Voir fichier » (onglets hex/listing/désassemblé/vidéo)
-- `src/directorydialog.ui` — « Voir Directory »
-- `src/sectordialog.ui` — « Voir secteurs »
+The complete interface is described in `.ui` files editable with Qt Designer:
+- `src/mainwindow.ui` — main window (left/right panels promoted to `DskPanel`, global options)
+- `src/dskpanel.ui` — DSK panel (catalog, buttons, import/export, path)
+- `src/fileinfodialog.ui` — "File information"
+- `src/fileviewerdialog.ui` — "View file" (hex/listing/disassembly/video tabs)
+- `src/directorydialog.ui` — "View Directory"
+- `src/sectordialog.ui` — "View sectors"
 
-Ouvrir avec Designer (paquet `qt6-tools`) :
+Open with Designer (`qt6-tools` package):
 ```sh
 designer src/mainwindow.ui
 ```
-Les widgets sont ensuite récupérés dans le code via `ui->...` (AUTOUIC de CMake).
+The widgets are then retrieved in code via `ui->...` (CMake AUTOUIC).
 
-## Compilation
+## Building
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j
 ```
 
-Dépendances : `qt6-base`, `cmake`, `g++` (C++17).
+Dependencies: `qt6-base`, `cmake`, `g++` (C++17).
 
-## Utilisation
+## Usage
 
 ```sh
-./build/managedsk [fichier.dsk]
+./build/managedsk [file.dsk]
 ```
 
 ## Tests
 
-- Catalogue, lecture/écriture de blocs, en-têtes AMSDOS (y compris non standard)
-- Ajout / export / renommage / suppression / sauvegarde / relecture (aller-retour)
-- Décodage BASIC et désassemblage Z80 vérifiés sur le DSK Commando (Elite Systems)
-- Captures de contrôle : `/root/managedsk_qt_*.png`
+- Catalog, block read/write, AMSDOS headers (including non-standard ones)
+- Add / export / rename / delete / save / re-read (round trip)
+- BASIC decoding and Z80 disassembly verified on the Commando DSK (Elite Systems)
+- Control screenshots: `/root/managedsk_qt_*.png`

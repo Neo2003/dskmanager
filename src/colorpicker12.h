@@ -2,23 +2,23 @@
 #include <QWidget>
 #include <QImage>
 
-// Sélecteur de couleurs CPC Plus 12 bits (HSV quantifié 4 bits/canal) :
-//   zone 2D : X = clarté (gauche = clair/pastel, droite = vif/saturé)
-//             Y = obscurité (haut = clair, bas = noir)
-//   slider vertical à droite : teinte (hue, piste arc-en-ciel)
-// Chaque axe est indépendant : glisser dans la zone 2D ne change pas la
-// teinte, glisser sur le slider ne change que la teinte. Pendant un glisser,
-// la souris peut sortir du contrôle : sa coordonnée Y (bornée) continue de
-// piloter l'axe, sa coordonnée X est ignorée.
+// 12-bit CPC Plus colour picker (HSV quantised to 4 bits per channel):
+//   2D area: X = clarity (left = light/pastel, right = vivid/saturated)
+//            Y = darkness (top = light, bottom = black)
+//   vertical slider on the right: hue (rainbow track)
+// Each axis is independent: dragging in the 2D area does not change the
+// hue, dragging on the slider changes only the hue. During a drag,
+// the mouse may leave the widget: its Y coordinate (clamped) keeps driving
+// the axis, its X coordinate is ignored.
 class ColorPicker12 : public QWidget {
     Q_OBJECT
 public:
     explicit ColorPicker12(QWidget *parent = nullptr);
 
     int selectedCode() const { return m_code; } // 0x0GRB
-    void setSelectedCode(int code);             // met à jour les marqueurs sans émettre
+    void setSelectedCode(int code);             // updates the markers without emitting a signal
 
-    // Conversions statiques (HSV continu -> code 12 bits 0x0GRB quantifié 4 bits/canal)
+    // Static conversions (continuous HSV -> 12-bit 0x0GRB code quantised to 4 bits per channel)
     static int hsvToCode(double h, double s, double v);
     static void codeToHsv(int code, double &h, double &s, double &v);
 
@@ -55,8 +55,8 @@ private:
     QImage m_areaCache;
     QImage m_sliderCache;
     int m_code = 0;   // 0x0GRB
-    double m_h = 0.0; // teinte 0..1
-    double m_v = 1.0; // luminosité 0..1 (1 = clair, 0 = noir)
-    double m_c = 0.0; // clarté 0..1 (1 = très clair/pastel, 0 = vif/saturé) ; s = 1 - c
+    double m_h = 0.0; // hue 0..1
+    double m_v = 1.0; // brightness 0..1 (1 = light, 0 = black)
+    double m_c = 0.0; // clarity 0..1 (1 = very light/pastel, 0 = vivid/saturated); s = 1 - c
     DragTarget m_drag = DragNone;
 };

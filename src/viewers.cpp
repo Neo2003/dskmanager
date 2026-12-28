@@ -139,7 +139,7 @@ void FileInfoDialog::applyChanges()
 // FileViewerDialog
 // ---------------------------------------------------------------------------
 
-// Palette par défaut des 16 stylos (numéros de couleurs CPC), identique à l'exe original.
+// Default palette of the 16 pens (CPC colour numbers), identical to the original exe.
 static const int kDefaultPenPalette[16] = {
     1, 24, 20, 6, 26, 0, 2, 8, 10, 12, 14, 16, 18, 22, 3, 4
 };
@@ -241,7 +241,7 @@ FileViewerDialog::FileViewerDialog(const QByteArray &data, const QString &name, 
     bool hasHdr = data.size() >= 128 && Amsdos::looksLikeHeader(data.left(128));
     quint8 amsType = hasHdr ? (quint8)data[18] : 0xFF;
     bool basic = (hasHdr && amsType == 0) || name.endsWith(".BAS", Qt::CaseInsensitive);
-    m_listingRadio->setEnabled(basic); // comme l'original : listing réservé aux BASIC
+    m_listingRadio->setEnabled(basic); // like the original: listing reserved for BASIC files
     if (basic)
         m_listingRadio->setChecked(true);
     else if (hasHdr && amsType == 2)
@@ -360,12 +360,12 @@ void FileViewerDialog::render()
 
 QImage FileViewerDialog::renderVideo() const
 {
-    // Rendu identique à ManageDsk :
-    //  - bitmap 640x400 (chaque pixel CPC est large de 2 et haut de 2)
-    //  - Mode 0 : 160x200, 4 bits/pixel (2 pixels par octet, entrelacés)
-    //  - Mode 1 : 320x200, 2 bits/pixel (4 pixels par octet, entrelacés)
-    //  - Mode 2 : 640x200, 1 bit/pixel
-    //  - lignes/colonnes centrees dans les 80 octets x 200 lignes
+    // Rendering identical to ManageDsk:
+    //  - 640x400 bitmap (each CPC pixel is 2 wide and 2 high)
+    //  - Mode 0: 160x200, 4 bits/pixel (2 pixels per byte, interleaved)
+    //  - Mode 1: 320x200, 2 bits/pixel (4 pixels per byte, interleaved)
+    //  - Mode 2: 640x200, 1 bit/pixel
+    //  - lines/columns centred within the 80 bytes x 200 lines
     const int cols = m_colsSpin ? m_colsSpin->value() : 80;
     const int lines = m_linesSpin ? m_linesSpin->value() : 200;
     const bool flat = m_flatCheck && m_flatCheck->isChecked();

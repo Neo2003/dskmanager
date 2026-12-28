@@ -68,7 +68,7 @@ private:
     QCheckBox *m_wrapCheck = nullptr;
     QLineEdit *m_addrEdit = nullptr;
 
-    // Panneau "Mode mémoire vidéo" (comme l'original ManageDsk)
+    // "Video memory mode" panel (like the original ManageDsk)
     QCheckBox *m_flatCheck = nullptr;
     QRadioButton *m_mode0Radio = nullptr;
     QRadioButton *m_mode1Radio = nullptr;
@@ -81,8 +81,8 @@ private:
     QWidget *m_columnsWidget = nullptr;
     QWidget *m_linesWidget = nullptr;
     QVector<QPushButton *> m_paletteButtons;
-    QVector<PenColour> m_palette; // 16 stylos : couleur CPC (27) ou CPC Plus (12 bits)
-    int m_videoMode = 1;    // 0, 1 ou 2 (défaut original : Mode 1)
+    QVector<PenColour> m_palette; // 16 pens: CPC colour (of 27) or CPC Plus (12-bit)
+    int m_videoMode = 1;    // 0, 1 or 2 (original default: Mode 1)
 };
 
 // "Voir Directory" - raw directory entries with blocks.

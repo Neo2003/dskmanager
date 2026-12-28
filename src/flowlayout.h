@@ -4,8 +4,8 @@
 #include <QRect>
 #include <QStyle>
 
-// Layout qui place les widgets en ligne et les renvoie à la ligne suivante
-// quand la largeur disponible est insuffisante (utilisé pour les 27 couleurs CPC).
+// Layout that places widgets in a row and wraps them to the next line
+// when the available width is insufficient (used for the 27 CPC colours).
 class FlowLayout : public QLayout {
 public:
     explicit FlowLayout(QWidget *parent = nullptr, int hSpacing = -1, int vSpacing = -1);
